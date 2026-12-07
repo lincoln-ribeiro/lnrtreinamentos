@@ -12,21 +12,24 @@ MVP web privado para a administradora da LNR Treinamentos. Centraliza cadastro d
 
 ## Requisitos
 
-- Python 3.12 (testado no ambiente deste projeto).
+- Python 3.12 (versão-alvo prevista para a implementação).
 - Dependências listadas em `requirements.txt`.
 - SQLite é usado localmente por padrão. Para PostgreSQL, defina `DATABASE_URL` antes de iniciar.
 
 ## Executar localmente
 
-```bash
+```powershell
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+$env:DEBUG = "True"  # somente para desenvolvimento local
+$env:SECRET_KEY = "chave-temporaria-local"
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
+
+No macOS/Linux, ative com `source .venv/bin/activate` e defina `export DEBUG=True` e `export SECRET_KEY='chave-temporaria-local'` antes de iniciar. A aplicação não lê `.env` automaticamente.
 
 Abra `http://127.0.0.1:8000/` e entre com o usuário administrador criado. Para registrar participação, cadastre cursos em `/admin/` primeiro.
 
@@ -47,7 +50,7 @@ python manage.py check
 python manage.py test
 ```
 
-Os testes cobrem validação/normalização de CPF e e-mail, autenticação, busca, recusa de datas futuras, prevenção de participação duplicada e emissão idempotente de certificado.
+A suíte automatizada foi escrita para cobrir validação/normalização de CPF e e-mail, autenticação, busca, recusa de datas futuras, prevenção de participação duplicada e emissão idempotente de certificado.
 
 ## Cursos e dados de demonstração
 
@@ -55,7 +58,7 @@ Cursos são cadastrados por uma conta com acesso ao Django Admin. Use dados fict
 
 ## Segurança e limites conhecidos
 
-- O MVP protege telas com login, usa CSRF, validação no servidor, ORM, cookies HttpOnly/SameSite e bloqueio de tentativas com `django-axes` (cinco falhas; período de bloqueio de 15 minutos).
+- O MVP protege telas com login, usa CSRF, validação no servidor, ORM, CSP restrita ao próprio domínio, cookies HttpOnly/SameSite e bloqueio de tentativas com `django-axes` (cinco falhas; período de bloqueio de 15 minutos). A sessão expira após 30 minutos sem atividade.
 - Os controles não equivalem a uma auditoria de segurança nem substituem HTTPS, backups, política de acesso e revisão antes de produção.
 - A UI foi estruturada com rótulos, foco visível, mensagens textuais e layout responsivo; os critérios de acessibilidade e desempenho ainda precisam de teste com a representante e em ambiente implantado.
 - Não há deploy configurado nesta etapa. O banco padrão local SQLite é apenas para desenvolvimento; a atividade prevê PostgreSQL para hospedagem.
