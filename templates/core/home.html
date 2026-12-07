@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Início | LNR Treinamentos{% endblock %}{% block content %}
+<section class="page-heading"><div><p class="eyebrow">PAINEL ADMINISTRATIVO</p><h1>Olá, {{ user.get_short_name|default:user.username }}</h1><p class="muted">O que você deseja fazer?</p></div></section>
+<section class="action-grid" aria-label="Ações principais">
+<a class="action-card" href="{% url 'student-list' %}"><span class="icon" aria-hidden="true">01</span><h2>Alunos</h2><p>Cadastrar, buscar e atualizar dados.</p><span class="card-link">Acessar alunos →</span></a>
+<a class="action-card featured" href="{% url 'participation-create' %}"><span class="icon" aria-hidden="true">02</span><h2>Registrar participação</h2><p>Registrar a conclusão de um curso.</p><span class="card-link">Iniciar registro →</span></a>
+<a class="action-card" href="{% url 'certificate-list' %}"><span class="icon" aria-hidden="true">03</span><h2>Certificados</h2><p>Localizar e recuperar certificados.</p><span class="card-link">Consultar certificados →</span></a>
+</section>
+<section class="stats" aria-label="Resumo do sistema"><div><strong>{{ total_alunos }}</strong><span>alunos</span></div><div><strong>{{ total_cursos }}</strong><span>cursos ativos</span></div><div><strong>{{ total_participacoes }}</strong><span>participações</span></div><div><strong>{{ total_certificados }}</strong><span>certificados</span></div></section>
+<p class="admin-note">Cadastre os cursos pela área administrativa do Django. <a href="{% url 'admin:index' %}">Abrir administração</a></p>{% endblock %}

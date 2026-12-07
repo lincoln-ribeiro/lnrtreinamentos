@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{% if object %}Editar aluno{% else %}Cadastrar aluno{% endif %} | LNR Treinamentos{% endblock %}{% block content %}
+<section class="card form-card"><p class="eyebrow">ALUNOS</p><h1>{% if object %}Editar aluno{% else %}Cadastrar aluno{% endif %}</h1><p class="muted">Campos marcados com * são obrigatórios.</p>
+<form method="post" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}</div>{% endfor %}
+<div class="form-actions"><button class="button primary" type="submit">Salvar aluno</button><a class="button quiet" href="{% url 'student-list' %}">Cancelar</a></div></form></section>{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LNR Treinamentos{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <script src="{% static 'core/app.js' %}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+<header class="topbar"><div class="container topbar-inner">
+  <a class="brand" href="{% url 'home' %}">LNR Treinamentos</a>
+  {% if user.is_authenticated %}<nav aria-label="Navegação principal">
+    <a href="{% url 'student-list' %}">Alunos</a><a href="{% url 'participation-create' %}">Registrar participação</a><a href="{% url 'certificate-list' %}">Certificados</a>
+  </nav><div class="user-menu"><span>Olá, {{ user.get_short_name|default:user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button" type="submit">Sair</button></form></div>{% endif %}
+</div></header>
+<main id="conteudo" class="container main-content">
+  {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}"><span aria-hidden="true">{% if message.tags == 'success' %}✓{% elif message.tags == 'error' %}⚠{% else %}ℹ{% endif %}</span> {{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container footer">Acesso restrito à administração da LNR Treinamentos.</footer>
+</body></html>

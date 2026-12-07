@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Entrar | LNR Treinamentos{% endblock %}{% block content %}
+<section class="card narrow"><h1>Entrar no sistema</h1><p class="muted">Acesso restrito à administradora.</p>
+<form method="post">{% csrf_token %}{% if form.errors %}<p class="message error" role="alert">Usuário ou senha inválidos. Confira os dados e tente novamente.</p>{% endif %}
+<div class="field"><label for="id_username">Usuário</label>{{ form.username }}</div><div class="field"><label for="id_password">Senha</label>{{ form.password }}</div>
+<input type="hidden" name="next" value="{{ next }}"><button class="button primary" type="submit">Entrar</button></form></section>{% endblock %}
