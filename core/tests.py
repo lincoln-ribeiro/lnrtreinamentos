@@ -91,3 +91,20 @@ class ParticipacaoECertificadoTests(TestCase):
         self.curso.save()
         form = ParticipacaoForm()
         self.assertFalse(form.fields["curso"].queryset.exists())
+
+    def test_get_nao_emite_certificado(self):
+        participacao = Participacao.objects.create(
+            aluno=self.aluno,
+            curso=self.curso,
+            data_conclusao=date(2026, 10, 10),
+        )
+        response = self.client.get(
+            reverse(
+                "certificate-issue",
+                kwargs={"participation_id": participacao.pk},
+            )
+        )
+        self.assertEqual(response.status_code, 405)
+        self.assertFalse(
+            Certificado.objects.filter(participacao=participacao).exists()
+        )
