@@ -5,9 +5,11 @@ on:
     branches:
       - main
       - 'review/**'
+      - 'deploy/**'
   pull_request:
     branches:
       - main
+     
 
 permissions:
   contents: read
