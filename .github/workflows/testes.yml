@@ -34,6 +34,9 @@ jobs:
       - name: Verificar configuração do Django
         run: python manage.py check
 
+      - name: Coletar arquivos estáticos
+        run: python manage.py collectstatic --noinput
+
       - name: Executar testes e medir cobertura
         run: |
           coverage run --source=core --omit="*/tests.py,*/migrations/*" manage.py test
