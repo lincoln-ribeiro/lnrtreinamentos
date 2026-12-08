@@ -4,6 +4,8 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from ..models import Certificado, Participacao
 from ..services import emitir_certificado
+from django.http import HttpResponseNotAllowed
+   
 
 @login_required
 def certificate_list(request):
@@ -20,7 +22,6 @@ def certificate_list(request):
 @login_required
 def issue_certificate(request, participation_id):
     if request.method != "POST":
-        from django.http import HttpResponseNotAllowed
         return HttpResponseNotAllowed(["POST"])
     participacao = get_object_or_404(Participacao, pk=participation_id)
     certificado, criado = emitir_certificado(participacao)
